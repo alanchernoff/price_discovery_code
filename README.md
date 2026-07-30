@@ -30,7 +30,7 @@ The first run will install any of `data.table`, `lubridate`, `vars`, `urca`,
 `sandwich`, `lmtest`, `zoo`, `ggplot2`, `scales`, `officer`, `flextable` that
 aren't already present.
 
-## Assumptions you should verify before trusting the output
+## Assumptions to verify before trusting the output
 
 1. **Timezone.** `DAY_TZ <- "UTC"` in `00_config.R` assumes the minute
    column headers carry no DST shifts. This matters most for Hypothesis 2's
@@ -61,14 +61,3 @@ aren't already present.
    rather than silently treated as a genuine 1-minute return. Check the
    console messages from `01_data_prep.R` for how common these are in your
    file — frequent large gaps would warrant a closer look at the raw feed.
-
-## What's *not* included
-
-- The Fourier flexible-form alternative to hour dummies (mentioned as an
-  option in your H2 methodology) — the interaction regression above answers
-  the "do profiles differ" question directly; Fourier terms are a natural
-  add-on if you want a smooth seasonal curve for a figure.
-- Parallelization of the Hypothesis 1 rolling loop. It's a plain `for` loop
-  with progress messages every 100 windows; if runtime is a problem after
-  you've confirmed correctness, `parallel::makeCluster()` + `parLapply()`
-  parallelizes cleanly across windows on Windows.
